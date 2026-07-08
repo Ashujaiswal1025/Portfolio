@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -354,7 +354,7 @@ function Hero() {
               View Projects
               <ArrowUpRight size={18} />
             </a>
-            <a href="/resume.pdf" className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-[color:var(--border)] bg-[color:var(--surface)] px-5 font-semibold text-[color:var(--text)] transition hover:-translate-y-0.5 hover:border-[color:var(--accent)]">
+            <a href="/resume.pdf" download="Ashu_Jaiswal_Resume.pdf" className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-[color:var(--border)] bg-[color:var(--surface)] px-5 font-semibold text-[color:var(--text)] transition hover:-translate-y-0.5 hover:border-[color:var(--accent)]">
               Download Resume
               <Download size={18} />
             </a>
@@ -685,61 +685,20 @@ function Education() {
 }
 
 function Contact() {
-  const [sent, setSent] = useState(false);
-
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSent(true);
-  }
-
   return (
     <MotionSection id="contact" eyebrow="Contact" title="Open to full-stack, AI, and GenAI engineering roles.">
-      <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
+      <div className="mx-auto max-w-2xl">
         <div className="rounded-2xl border border-[color:var(--border)] bg-[color:var(--surface)] p-6">
           <h3 className="text-xl font-semibold text-[color:var(--text)]">Reach out directly</h3>
-          <div className="mt-6 space-y-3">
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <ContactLink href="mailto:jaiswalashu251001@gmail.com" icon={Mail} label="jaiswalashu251001@gmail.com" />
             <ContactLink href="tel:+917897209689" icon={Phone} label="7897209689" />
             <ContactLink href="https://www.linkedin.com/in/ashu-jaiswal-727b32231" icon={Link} label="LinkedIn" />
             <ContactLink href="https://github.com/Ashujaiswal1025" icon={GitBranch} label="GitHub" />
           </div>
         </div>
-        <form onSubmit={submit} className="rounded-2xl border border-[color:var(--border)] bg-[color:var(--surface)] p-6">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Name" name="name" />
-            <Field label="Email" name="email" type="email" />
-          </div>
-          <label className="mt-4 block">
-            <span className="mb-2 block text-sm font-medium text-[color:var(--text)]">Message</span>
-            <textarea
-              name="message"
-              rows={5}
-              className="w-full resize-none rounded-lg border border-[color:var(--border)] bg-[color:var(--surface-soft)] px-4 py-3 text-[color:var(--text)] outline-none transition focus:border-[color:var(--accent)] focus:ring-4 focus:ring-emerald-400/10"
-              placeholder="Tell me about the role or project..."
-            />
-          </label>
-          <button type="submit" className="mt-5 inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[color:var(--accent)] px-5 font-semibold text-slate-950 transition hover:bg-[color:var(--accent-strong)]">
-            Send Message
-            <Mail size={18} />
-          </button>
-          {sent && <p className="mt-4 text-sm text-[color:var(--accent)]">Message captured locally. Connect this form to an email service before production.</p>}
-        </form>
       </div>
     </MotionSection>
-  );
-}
-
-function Field({ label, name, type = "text" }: { label: string; name: string; type?: string }) {
-  return (
-    <label className="block">
-      <span className="mb-2 block text-sm font-medium text-[color:var(--text)]">{label}</span>
-      <input
-        name={name}
-        type={type}
-        className="w-full rounded-lg border border-[color:var(--border)] bg-[color:var(--surface-soft)] px-4 py-3 text-[color:var(--text)] outline-none transition focus:border-[color:var(--accent)] focus:ring-4 focus:ring-emerald-400/10"
-        placeholder={label}
-      />
-    </label>
   );
 }
 
