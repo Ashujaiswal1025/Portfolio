@@ -354,7 +354,7 @@ function Hero() {
               View Projects
               <ArrowUpRight size={18} />
             </a>
-            <a href="/Ashu-Jaiswal_Resume.pdf" download="Ashu_Jaiswal_Resume.pdf" className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-[color:var(--border)] bg-[color:var(--surface)] px-5 font-semibold text-[color:var(--text)] transition hover:-translate-y-0.5 hover:border-[color:var(--accent)]">
+            <a href="/Ashu-Jaiswal_Resume.pdf" download="Ashu-Jaiswal_Resume.pdf" className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-[color:var(--border)] bg-[color:var(--surface)] px-5 font-semibold text-[color:var(--text)] transition hover:-translate-y-0.5 hover:border-[color:var(--accent)]">
               Download Resume
               <Download size={18} />
             </a>
@@ -566,7 +566,7 @@ function Experience() {
               <p className="mt-1 text-[color:var(--muted)]">Mohali, Punjab</p>
             </div>
             <span className="rounded-lg border border-[color:var(--border)] px-3 py-1 text-sm text-[color:var(--muted)]">
-              Jul 2025 - Jul 2026
+              Jan 2025 - Jul 2026
             </span>
           </div>
           <ul className="mt-6 space-y-4 text-[color:var(--muted)]">
