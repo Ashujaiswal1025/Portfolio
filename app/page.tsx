@@ -38,7 +38,7 @@ const navItems = [
   "Contact",
 ];
 
-const roleTitles = ["Full Stack Developer", "AI/GenAI Engineer"];
+const roleTitles = ["Full Stack Developer", "MERN Stack Developer"];
 
 const skills = [
   {
@@ -67,12 +67,12 @@ const skills = [
   {
     title: "Backend",
     icon: Server,
-    items: ["Node.js", "Express.js", "REST APIs", "FastAPI", "MongoDB"],
+    items: ["Node.js", "Express.js", "REST APIs", "FastAPI", "MongoDB", "Socket.IO"],
   },
   {
     title: "Tools",
     icon: Wrench,
-    items: ["Git", "GitHub", "VS Code", "Vercel"],
+    items: ["Git", "GitHub", "VS Code", "Vercel", "Docker"],
   },
   {
     title: "CS Fundamentals",
@@ -90,6 +90,28 @@ const stats = [
 
 const projects = [
   {
+    title: "Velarro Estate",
+    category: "Full Stack",
+    tags: ["Next.js", "TypeScript", "Express.js", "Tailwind CSS"],
+    bullets: [
+      "Full-stack e-commerce app with product listings, detail views, and multi-step cart flow.",
+      "Built 8+ REST API endpoints with under 200ms average response time.",
+      "Collaborated with designers and backend developers for a scalable UI.",
+    ],
+    demo: "https://www.velarroestate.com/",
+  },
+  {
+    title: "Edulinks AI Assistant",
+    category: "Full Stack",
+    tags: ["React.js","Tailwind CSS", "Express.js"],
+    bullets: [
+      "Contributed to the front-end development of an AI-powered educational assistant using React.js, React Router, and Tailwind CSS",
+      "Built 10+ reusable components to make responsive and user-friendly interface to enhance overall user experience",
+      "Integrated frontend components with backend APIs for real-time data handling"
+    ],
+    demo: "https://edulinks-frontend-code.vercel.app/signup"
+  },
+   {
     title: "AI Code Review Agent",
     category: "AI-GenAI",
     tags: ["Next.js", "FastAPI", "LangChain", "ChromaDB", "RAG"],
@@ -100,28 +122,6 @@ const projects = [
       "REST API integrations connecting frontend, AI services, and vector database.",
     ],
     demo: "https://ai-code-review-agent-frontend-amber.vercel.app/",
-  },
-  {
-    title: "Velarro Estate",
-    category: "Full Stack",
-    tags: ["Next.js", "TypeScript", "Express.js", "Tailwind CSS"],
-    bullets: [
-      "Full-stack e-commerce app with product listings, detail views, and multi-step cart flow.",
-      "Built 8+ REST API endpoints with under 200ms average response time.",
-      "Collaborated with designers and backend developers for a scalable UI.",
-    ],
-    demo: "https://velarro-estate-web.vercel.app/",
-  },
-  {
-    title: "Edulinks AI Assitant",
-    category: "Full Stack",
-    tags: ["React.js","Tailwind CSS", "Express.js"],
-    bullets: [
-      "Contributed to the front-end development of an AI-powered educational assistant using React.js, React Router, and Tailwind CSS",
-      "Built 10+ reusable components to make responsive and user-friendly interface to enhance overall user experience",
-      "Integrated frontend components with backend APIs for real-time data handling"
-    ],
-    demo: "https://edulinks-frontend-code.vercel.app/signup"
   },
    {
     title: "RAG PDF Chat Application",
@@ -344,7 +344,7 @@ function Hero() {
           </div>
           <p className="mt-6 max-w-2xl text-base leading-8 text-[color:var(--muted)] sm:text-lg">
             Full Stack Developer with hands-on experience building and shipping web applications using
-            React, Next.js, Node.js, Express.js, and FastAPI. Also focused on GenAI engineering -
+            React, Next.js, Node.js, Express.js, MongodB and FastAPI. Also focused on GenAI engineering -
             delivering AI-powered features using LLMs, RAG pipelines, LangChain, and vector databases,
             with a track record of reducing duplicate code by 40% and accelerating feature delivery by
             30%.
@@ -354,7 +354,7 @@ function Hero() {
               View Projects
               <ArrowUpRight size={18} />
             </a>
-            <a href="/resume.pdf" download="Ashu_Jaiswal_Resume.pdf" className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-[color:var(--border)] bg-[color:var(--surface)] px-5 font-semibold text-[color:var(--text)] transition hover:-translate-y-0.5 hover:border-[color:var(--accent)]">
+            <a href="/Ashu-Jaiswal_Resume.pdf" download="Ashu_Jaiswal_Resume.pdf" className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-[color:var(--border)] bg-[color:var(--surface)] px-5 font-semibold text-[color:var(--text)] transition hover:-translate-y-0.5 hover:border-[color:var(--accent)]">
               Download Resume
               <Download size={18} />
             </a>
@@ -382,7 +382,7 @@ function Hero() {
             <div className="space-y-4 font-mono text-sm">
               <CodeLine muted text="const profile = {" />
               <CodeLine text='  name: "Ashu Jaiswal",' />
-              <CodeLine text='  stack: ["Next.js", "Node.js", "FastAPI"],' />
+              <CodeLine text='  stack: ["Next.js", "React.js" "Node.js", "Express.js", "MongoDB" "FastAPI"],' />
               <CodeLine accent text='  ai: ["RAG", "LangChain", "ChromaDB"],' />
               <CodeLine text='  focus: "ship useful AI products"' />
               <CodeLine muted text="};" />
@@ -549,7 +549,7 @@ function Skills() {
 
 function Experience() {
   return (
-    <MotionSection id="experience" eyebrow="Experience" title="Internship work with full-stack and AI proof points.">
+    <MotionSection id="experience" eyebrow="Experience" title="Working Experience with full-stack and AI proof points.">
       <div className="relative border-l border-[color:var(--border)] pl-6">
         <motion.div
           variants={fadeUp}
@@ -562,16 +562,18 @@ function Experience() {
           <span className="absolute -left-[35px] top-7 grid size-4 place-items-center rounded-full bg-[color:var(--accent)] ring-8 ring-[color:var(--bg)]" />
           <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <h3 className="text-xl font-semibold text-[color:var(--text)]">Frontend Engineer Intern - Metasys Consulting</h3>
-              <p className="mt-1 text-[color:var(--muted)]">Remote</p>
+              <h3 className="text-xl font-semibold text-[color:var(--text)]">MERN Stack Developer - Think a Digital</h3>
+              <p className="mt-1 text-[color:var(--muted)]">Mohali, Punjab</p>
             </div>
             <span className="rounded-lg border border-[color:var(--border)] px-3 py-1 text-sm text-[color:var(--muted)]">
-              Feb 2026 - May 2026
+              Jul 2025 - Jul 2026
             </span>
           </div>
           <ul className="mt-6 space-y-4 text-[color:var(--muted)]">
-            <TimelineBullet text="Built 25+ reusable React and Next.js components across 3+ product features, reducing duplicate UI code by 40% and cutting feature delivery time by 30%." />
-            <TimelineBullet text="Implemented JWT-based authentication and 10+ REST API endpoints for product/user management." />
+            <TimelineBullet text="Developed full-stack web applications using MongoDB, Express.js, React, and Node.js (MERN stack),
+building reusable React and Next.js components for responsive user interfaces." />
+            <TimelineBullet text="Designed and implemented RESTful APIs and JWT-based authentication in Node.js and Express.js, with
+MongoDB data modeling and CRUD operations for user and product management." />
             <TimelineBullet
               featured
               text="Contributed to RAG-based AI features using LangChain, LLMs, and vector databases - reducing document retrieval time by 70% and improving query accuracy by 35%."
